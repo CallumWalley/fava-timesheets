@@ -1,0 +1,9 @@
+customers:
+  ExampleCustomer:
+    archivePath: filed/{slug}_{min_date}_{max_date}.beancount
+    fullName: Example Customer
+gstRate: 0.15
+hourlyRate: 100
+ledgerPath: ledger.beancount
+timesheetPath: timesheet.beancount
+invoicePath: invoices/{code}{count}.pdf

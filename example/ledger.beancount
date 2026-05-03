@@ -1,0 +1,39 @@
+option "title" "fava-timesheets debug"
+option "operating_currency" "NZD"
+
+1900-01-01 open Assets:Checking NZD
+1900-01-01 open Assets:AccountsReceivable:ExampleCustomer NZD
+1900-01-01 open Liabilities:AccountsPayable:IRD NZD
+1900-01-01 open Equity:Opening-Balances NZD
+1900-01-01 open Expenses:Software NZD
+1900-01-01 open Expenses:ProfessionalDevelopment NZD
+1900-01-01 open Income:ServicesRendered:ExampleCustomer NZD
+1900-01-01 open Income:HOURS:Uninvoiced:ExampleCustomer HOURS
+1900-01-01 open Income:HoursWorked HOURS
+
+1900-01-01 custom "fava-extension" "fava_timesheets.extension"
+
+2026-01-01 * "Opening balance"
+    Assets:Checking                        5000.00 NZD
+    Equity:Opening-Balances
+
+2026-02-03 * "CAD subscription"
+    Expenses:Software                        1890.00 NZD
+    Assets:Checking
+
+2026-02-14 * "SteelWorks plant layout review"
+    Assets:AccountsReceivable:ExampleCustomer  2300.00 NZD
+    Income:ServicesRendered:ExampleCustomer
+
+2026-02-28 * "ExampleCustomer payment"
+    Assets:Checking                         2300.00 NZD
+    Assets:AccountsReceivable:ExampleCustomer
+
+2026-03-08 * "Hypersonics workshop"
+    Expenses:ProfessionalDevelopment         420.00 NZD
+    Assets:Checking
+
+2026-03-31 balance Assets:Checking                         4990.00 NZD
+2026-03-31 balance Assets:AccountsReceivable:ExampleCustomer     0.00 NZD
+
+include "generated-ledger.beancount"

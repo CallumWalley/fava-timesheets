@@ -1,0 +1,3 @@
+2026-04-01 * "0900 1100" "Initial extension smoke test"
+    Income:HOURS:Uninvoiced:ExampleCustomer   2 HOURS
+    Income:HoursWorked
